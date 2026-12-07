@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Tokens — see concept.md. Colors come from the real box (rosu), menu (foc, crem) and oven (jar). */
+@theme {
+  --color-box: #fff9ef;
+  --color-kraft: #c89b68;
+  --color-kraft-dark: #a97c4c;
+  --color-rosu: #b3302a;
+  --color-rosu-deep: #8e221d;
+  --color-foc: #f07a2b;
+  --color-cascaval: #f4c43f;
+  --color-jar: #24150d;
+  --color-crem: #f8e3c4;
+
+  --font-display: var(--font-alfa), "Rockwell", serif;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-marker: var(--font-caveat), cursive;
+
+  --ease-cheese: cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+html {
+  background: var(--color-box);
+  color: var(--color-jar);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Box-board grain: a faint printed-cardboard texture on everything. */
+/* Pre-rendered noise tiles (public/*.png) — far cheaper to paint on phones than SVG turbulence filters. */
+.grain {
+  background-image: url("/grain.png");
+  background-size: 128px;
+}
+
+/* Inside-of-the-box cardboard (menu surface): corrugation lines + fibre speckle. */
+.kraft {
+  background-color: var(--color-kraft);
+  background-image:
+    url("/kraft.png"),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.025) 0 2px, transparent 2px 9px);
+  background-size: 160px, auto;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* [CONFIRM]/[PLACEHOLDER] tags: visible by default, hidden with ?curat=1 for a clean presentation. */
+.ph-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.3em 0.55em;
+  border: 1.5px dashed currentColor;
+  border-radius: 4px;
+  color: #6b4bd8;
+  background: rgb(255 255 255 / 0.85);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+html[data-clean] .ph-tag {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foc);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sections below the pinned crust story: skip layout/paint until they approach the viewport.
+   Safe for ScrollTrigger because no trigger above depends on their size. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
+}
